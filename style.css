@@ -201,9 +201,44 @@ aside{
     position: fixed;
     top: 50%;
     left: 50%;
-    color: white;
+    transform: translate(-50%, -50%);
+    color: #FDEADC;
     opacity: 1;
+    border: none;
+    height:270px;
+    width: 415px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 30px;
 
+}
+
+.confimrationDialog p {
+    font-size: 30px;
+}
+
+.confimrationDialog div{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+h5{
+    font-size: 42px;
+
+}
+
+.closeButton{
+    background-image: url('./assets/img/close.png');
+    background-color: transparent;
+    width: 16px;
+    height: 16px;
+    background-repeat: no-repeat;
+    border: none;
+    cursor: pointer;
+    transform: translate(345px, -110px);
+    border: none;
 }
 
 .emptyBasket{
@@ -278,6 +313,8 @@ aside{
 
 
 }
+
+
 
 .totalPrice{
     flex-shrink: 0;

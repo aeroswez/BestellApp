@@ -2,29 +2,29 @@ const burgerRef = document.getElementById("burgersSandwich");
 const pizzaRef = document.getElementById("pizza");
 const saladRef = document.getElementById("salad");
 console.log(myDishes[0]["burger&Sandwich"].length);
-let count=0;
+let count = 0;
 
 let dishNames = myDishes.map(obj => Object.keys(obj)[0]);
 let basketItem = [];
 let basketItemPrice = [];
 let itemAmounts = [];
-burgerRef.innerHTML="";
+burgerRef.innerHTML = "";
 
-function loadBurgerSandwich(){
-    for(let index = 0 ; index< dishNames.length; index++){
+function loadBurgerSandwich() {
+    for (let index = 0; index < dishNames.length; index++) {
         const categoryKey = dishNames[index];
-        for(let j = 0; j < myDishes[index][categoryKey].length ; j++){
-        
-        let price = myDishes[index][categoryKey][j].price;
-        
-        price = Number(price).toFixed(2);
-       
-        let convertedPrice= price.replace(".",",");
-        let convertedPriceWithEuro= convertedPrice + "€";
+        for (let j = 0; j < myDishes[index][categoryKey].length; j++) {
 
-        if(dishNames[index]=="burger&Sandwich") {
+            let price = myDishes[index][categoryKey][j].price;
 
-        burgerRef.innerHTML += `<div class="subMenuWrapper">
+            price = Number(price).toFixed(2);
+
+            let convertedPrice = price.replace(".", ",");
+            let convertedPriceWithEuro = convertedPrice + "€";
+
+            if (dishNames[index] == "burger&Sandwich") {
+
+                burgerRef.innerHTML += `<div class="subMenuWrapper">
                                     <div class= "subMenu">
                                     <div class="subMenuDesc">
                                     <h4>${myDishes[index][categoryKey][j].name}</h4>
@@ -36,13 +36,13 @@ function loadBurgerSandwich(){
                                     Add to basket</button>
                                     </div>  
                                 </div>`
-     
 
-    }
 
-    else if (dishNames[index]=="Pizza (30cm)") {
+            }
 
-         pizzaRef.innerHTML += `<div class="subMenuWrapper">
+            else if (dishNames[index] == "Pizza (30cm)") {
+
+                pizzaRef.innerHTML += `<div class="subMenuWrapper">
                                     <div class= "subMenu">
                                     <div class="subMenuDesc">
                                     <h4>${myDishes[index][categoryKey][j].name}</h4>
@@ -54,13 +54,13 @@ function loadBurgerSandwich(){
                                     Add to basket</button>
                                     </div>  
                                 </div>`
-     
 
-    }
 
-    else if (dishNames[index]=="Salad"){
+            }
 
-         saladRef.innerHTML += `<div class="subMenuWrapper">
+            else if (dishNames[index] == "Salad") {
+
+                saladRef.innerHTML += `<div class="subMenuWrapper">
                                     <div class= "subMenu">
                                     <div class="subMenuDesc">
                                     <h4>${myDishes[index][categoryKey][j].name}</h4>
@@ -72,24 +72,27 @@ function loadBurgerSandwich(){
                                     Add to basket</button>
                                     </div>  
                                 </div>`
-     
+
+
+            }
+        }
 
     }
 }
 
-}
-}
-
-function addToBasket(categoryIndex,itemIndex){
+function addToBasket(categoryIndex, itemIndex) {
     let emptyBasketRef = document.getElementById("emptyBasket");
+    const basketRef = document.getElementById("basketWithDish");
     emptyBasketRef.style.display = "none";
+    basketRef.style.display= "";
+
     const categoryKey = dishNames[categoryIndex];
     const dish = myDishes[categoryIndex][categoryKey][itemIndex];
     const item = dish.name;
     const price = parseFloat(dish.price).toFixed(2);
     let menuItemIndex = basketItem.indexOf(item);
-    if(menuItemIndex == -1){
-   
+    if (menuItemIndex == -1) {
+
         basketItem.push(item);
         basketItemPrice.push(price);
         itemAmounts.push(1);
@@ -97,25 +100,25 @@ function addToBasket(categoryIndex,itemIndex){
 
     }
 
-    else{
- 
+    else {
+
         itemAmounts[menuItemIndex]++;
-        let increasedPrice = parseFloat(itemAmounts[menuItemIndex]*price).toFixed(2);
-        basketItemPrice[menuItemIndex]= increasedPrice;
-        
+        let increasedPrice = parseFloat(itemAmounts[menuItemIndex] * price).toFixed(2);
+        basketItemPrice[menuItemIndex] = increasedPrice;
+
     }
 
     updateAddToBasketButton(item, itemAmounts[menuItemIndex]);
     renderItemsInBasket();
 }
 
-function updateAddToBasketButton(item, amount){
-    for(let categoryIndex = 0; categoryIndex < myDishes.length; categoryIndex++){
+function updateAddToBasketButton(item, amount) {
+    for (let categoryIndex = 0; categoryIndex < myDishes.length; categoryIndex++) {
         const categoryKey = dishNames[categoryIndex];
         const itemIndex = myDishes[categoryIndex][categoryKey].findIndex(dish => dish.name === item);
-        if(itemIndex !== -1){
+        if (itemIndex !== -1) {
             const buttonRef = document.getElementById(`button_${categoryIndex}_${itemIndex}`);
-            if(buttonRef){
+            if (buttonRef) {
                 buttonRef.textContent = amount > 0 ? `Added (${amount})` : "Add to basket";
             }
             return;
@@ -123,24 +126,31 @@ function updateAddToBasketButton(item, amount){
     }
 }
 
+function resetAddToBasketButtons() {
+    const buttons = document.querySelectorAll(".subMenuButton");
+
+    for (let i = 0; i < buttons.length; i++) {
+        buttons[i].textContent = "Add to basket";
+    }
+}
 
 
-function renderItemsInBasket(){
+function renderItemsInBasket() {
 
-    const basketRef=document.getElementById("basketWithDish");
+    const basketRef = document.getElementById("basketWithDish");
     let basketItems = "";
-    const emptyBasketRef= document.getElementById("emptyBasket");
+    const emptyBasketRef = document.getElementById("emptyBasket");
     emptyBasketRef.style.display = basketItem.length === 0 ? "" : "none";
     let basketSum = 0;
     const deliveryFee = 4.99;
 
-    for(let basketIndex = 0; basketIndex< basketItem.length; basketIndex++){
-        basketSum +=parseFloat(basketItemPrice[basketIndex]);
+    for (let basketIndex = 0; basketIndex < basketItem.length; basketIndex++) {
+        basketSum += parseFloat(basketItemPrice[basketIndex]);
         basketItems += showItemsInBasketTemplate(basketIndex);
     }
 
     let totalPrice = parseFloat(basketSum) + parseFloat(deliveryFee);
-   
+
 
     basketRef.innerHTML = `<div class="basketHeading"><p>Your Basket</p></div>
                             <div class="basketItems">${basketItems}</div>
@@ -157,75 +167,85 @@ function renderItemsInBasket(){
 }
 
 
-function decreaseAmount(item){
+function decreaseAmount(item) {
     let menuItemIndex = basketItem.indexOf(item);
-    if(menuItemIndex === -1) return;
+    if (menuItemIndex === -1) return;
 
     let amountOfItem = itemAmounts[menuItemIndex];
-    let price = basketItemPrice[menuItemIndex]/amountOfItem;
+    let price = basketItemPrice[menuItemIndex] / amountOfItem;
     let decreasedAmount = amountOfItem - 1;
 
-   
-    if(decreasedAmount >= 1){
-    let decreasedPrice = parseFloat(decreasedAmount*price).toFixed(2);
-    itemAmounts[menuItemIndex]= decreasedAmount;
-    basketItemPrice[menuItemIndex]= decreasedPrice;
-    updateAddToBasketButton(item, decreasedAmount);
-    renderItemsInBasket();
+
+    if (decreasedAmount >= 1) {
+        let decreasedPrice = parseFloat(decreasedAmount * price).toFixed(2);
+        itemAmounts[menuItemIndex] = decreasedAmount;
+        basketItemPrice[menuItemIndex] = decreasedPrice;
+        updateAddToBasketButton(item, decreasedAmount);
+        renderItemsInBasket();
 
     }
-    else if(decreasedAmount == 0){
+    else if (decreasedAmount == 0) {
         basketItem.splice(menuItemIndex, 1);
         basketItemPrice.splice(menuItemIndex, 1);
         itemAmounts.splice(menuItemIndex, 1);
         updateAddToBasketButton(item, 0);
         renderItemsInBasket();
 
-        
+
     }
-    
+
 
 }
 
-function increaseAmount(item){
+function increaseAmount(item) {
 
     let menuItemIndex = basketItem.indexOf(item);
     let amountOfItem = itemAmounts[menuItemIndex];
-    let price = basketItemPrice[menuItemIndex]/amountOfItem;
+    let price = basketItemPrice[menuItemIndex] / amountOfItem;
     let increasedAmount = amountOfItem + 1;
-    let increasedPrice = parseFloat(increasedAmount*price).toFixed(2);
-    
-   
-    if(increasedAmount >= 0){
-    itemAmounts[menuItemIndex]= increasedAmount;
-    basketItemPrice[menuItemIndex]= increasedPrice;
+    let increasedPrice = parseFloat(increasedAmount * price).toFixed(2);
 
-    updateAddToBasketButton(item, increasedAmount);
-    renderItemsInBasket();
+
+    if (increasedAmount >= 0) {
+        itemAmounts[menuItemIndex] = increasedAmount;
+        basketItemPrice[menuItemIndex] = increasedPrice;
+
+        updateAddToBasketButton(item, increasedAmount);
+        renderItemsInBasket();
     }
 
 }
 
-function renderOrderConfirmation(){
-    const basketRef= document.getElementById("basketWithDish");
+function renderOrderConfirmation() {
+    const basketRef = document.getElementById("basketWithDish");
     let dialogRef = document.getElementById("dialogContainer");
     dialogRef.innerHTML = `<dialog id="showConfirmation" class= "confimrationDialog">
-                            <header><img src= "./assets/img/delivery.png">
+                            <header>
+                            <button class="closeButton" onclick="closeDialog()"></button>
                             </header>
-                            <section><p>Order confirmed!</p>
+                            <section>
+                            <div><img src= "./assets/img/delivery.png"></div>
+                            <h5>Order confirmed!</h5>
                             <p>Your food is on the way!</p></section></dialog>`;
-    
+
     const dialogElement = document.getElementById("showConfirmation");
     dialogElement.showModal();
-    setTimeout(() => {
-  if (dialogElement.open) dialogElement.close();
-}, 10000);
+    //setTimeout(() => {
+      //  if (dialogElement.open) dialogElement.close();
+    //}, 10000);
 
- basketItem = [];
- basketItemPrice = [];
- itemAmounts = [];
- renderItemsInBasket();
- basketRef.style.display="none";
+    basketItem = [];
+    basketItemPrice = [];
+    itemAmounts = [];
+    renderItemsInBasket();
+    resetAddToBasketButtons();
+    basketRef.style.display = "none";
+
+}
+
+function closeDialog(){
+    const dialogElement = document.getElementById("showConfirmation");
+    dialogElement.close();
 
 }
 
