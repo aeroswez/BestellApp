@@ -89,7 +89,9 @@
 
             </div>
 
-            <aside id="myBasket">
+            <aside id="myBasket" aria-label="Your basket">
+                <button class="basketCloseButton" type="button" aria-label="Close basket"
+                    onclick="closeMobileBasket()">&#215;</button>
                  <div id="emptyBasket" class="emptyBasket">
 
                     <p>Your Basket</p>
@@ -146,9 +148,11 @@
                     </li>
 
                     <li>
-                        <a href="#">
+                        <button id="mobileBasketButton" class="mobileBasketButton"
+                            onclick="toggleMobileBasket()">
                             <img src="./assets/icons/shopping_cart.png">
-                        </a>
+                            <span id="mobileBasketCount" class="mobileBasketCount"></span>
+                        </button>
                     </li>
                 </ul>
             </nav>

@@ -119,7 +119,9 @@ function updateAddToBasketButton(item, amount) {
         if (itemIndex !== -1) {
             const buttonRef = document.getElementById(`button_${categoryIndex}_${itemIndex}`);
             if (buttonRef) {
-                buttonRef.textContent = amount > 0 ? `Added (${amount})` : "Add to basket";
+                buttonRef.innerHTML = amount > 0
+                    ? `<span class="addedAmount"> Added ${amount}</span>`
+                    : "Add to basket";
             }
             return;
         }
@@ -141,6 +143,7 @@ function renderItemsInBasket() {
     let basketItems = "";
     const emptyBasketRef = document.getElementById("emptyBasket");
     emptyBasketRef.style.display = basketItem.length === 0 ? "" : "none";
+    updateMobileBasketCount();
     let basketSum = 0;
     const deliveryFee = 4.99;
 
@@ -166,8 +169,36 @@ function renderItemsInBasket() {
 
 }
 
+function updateMobileBasketCount() {
+    const basketCountRef = document.getElementById("mobileBasketCount");
+    let totalItems = 0;
+
+    for (let i = 0; i < itemAmounts.length; i++) {
+        totalItems += itemAmounts[i];
+    }
+
+    basketCountRef.textContent = totalItems > 0 ? totalItems : "";
+    basketCountRef.style.display = totalItems > 0 ? "flex" : "none";
+}
+
+function toggleMobileBasket() {
+    const basketRef = document.getElementById("myBasket");
+    const basketButtonRef = document.getElementById("mobileBasketButton");
+    const isOpen = basketRef.classList.toggle("is-open");
+    document.body.classList.toggle("basket-open", isOpen);
+}
+
+function closeMobileBasket() {
+    const basketRef = document.getElementById("myBasket");
+    const basketButtonRef = document.getElementById("mobileBasketButton");
+
+    basketRef.classList.remove("is-open");
+    document.body.classList.remove("basket-open");
+}
+
 
 function decreaseAmount(item) {
+    const basketRef = document.getElementById("basketWithDish");
     let menuItemIndex = basketItem.indexOf(item);
     if (menuItemIndex === -1) return;
 
@@ -190,6 +221,8 @@ function decreaseAmount(item) {
         itemAmounts.splice(menuItemIndex, 1);
         updateAddToBasketButton(item, 0);
         renderItemsInBasket();
+        basketRef.style.display = "none";
+
 
 
     }
@@ -220,9 +253,8 @@ function renderOrderConfirmation() {
     const basketRef = document.getElementById("basketWithDish");
     let dialogRef = document.getElementById("dialogContainer");
     dialogRef.innerHTML = `<dialog id="showConfirmation" class= "confimrationDialog">
-                            <header>
-                            <button class="closeButton" onclick="closeDialog()"></button>
-                            </header>
+                            <button type="button" class="closeButton" aria-label="Close confirmation"
+                                onclick="closeDialog()"></button>
                             <section>
                             <div><img src= "./assets/img/delivery.png"></div>
                             <h5>Order confirmed!</h5>
@@ -230,22 +262,23 @@ function renderOrderConfirmation() {
 
     const dialogElement = document.getElementById("showConfirmation");
     dialogElement.showModal();
-    //setTimeout(() => {
-      //  if (dialogElement.open) dialogElement.close();
-    //}, 10000);
+    setTimeout(() => {
+        if (dialogElement.open) dialogElement.close();
+    }, 3000);
 
     basketItem = [];
     basketItemPrice = [];
     itemAmounts = [];
     renderItemsInBasket();
-    resetAddToBasketButtons();
     basketRef.style.display = "none";
+    resetAddToBasketButtons();
+    closeMobileBasket();
 
 }
 
 function closeDialog(){
-    const dialogElement = document.getElementById("showConfirmation");
-    dialogElement.close();
+    const dialogRef= document.getElementById("showConfirmation");
+    dialogRef.close();
 
 }
 
