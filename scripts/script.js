@@ -156,6 +156,7 @@ function renderItemsInBasket(){
 
 }
 
+
 function decreaseAmount(item){
     let menuItemIndex = basketItem.indexOf(item);
     if(menuItemIndex === -1) return;
@@ -206,6 +207,7 @@ function increaseAmount(item){
 }
 
 function renderOrderConfirmation(){
+    const basketRef= document.getElementById("basketWithDish");
     let dialogRef = document.getElementById("dialogContainer");
     dialogRef.innerHTML = `<dialog id="showConfirmation" class= "confimrationDialog">
                             <header><img src= "./assets/img/delivery.png">
@@ -217,7 +219,14 @@ function renderOrderConfirmation(){
     dialogElement.showModal();
     setTimeout(() => {
   if (dialogElement.open) dialogElement.close();
-}, 3000);
+}, 10000);
+
+ basketItem = [];
+ basketItemPrice = [];
+ itemAmounts = [];
+ renderItemsInBasket();
+ basketRef.style.display="none";
+
 }
 
 
