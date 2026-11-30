@@ -1,4 +1,4 @@
-@media screen and (max-width: 1100px) {
+@media screen and (max-width: 900px) {
     .menuHeading {
         position: relative;
         left: 0;
@@ -35,7 +35,7 @@
 }
 
 
-@media screen and (min-width: 700px) and (max-width: 1100px) {
+@media screen and (min-width: 700px) and (max-width: 900px) {
     .menuAndBasket {
         display: block;
     }
@@ -324,6 +324,14 @@
     .addedDish{
         padding: 10px;
     }
+    }
+
+    @media screen and (min-width: 900px) and (max-width: 1200px) {
+        .subMenuWrapper{
+            width: 100%;
+
+        }
+
     }
 
 
