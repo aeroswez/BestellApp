@@ -228,11 +228,12 @@ aside{
     display: flex;
     flex-direction: column;
     width: 435px;
-    height:794px;
+    height:845px;
     background-color: #363534;
     float: right;
     position:sticky;
     top:16px;
+    overflow-y: auto;
     border-radius: 20px 0px 0px 20px;
 }
 
@@ -315,7 +316,7 @@ h5{
     flex-direction: column;
     gap:10px;
     padding: 40px 31px 25px;
-    flex: 1;
+    flex: 0 0 auto;
     min-height: 0;
 }
 
@@ -327,24 +328,28 @@ h5{
     display: flex;
     flex-direction: column;
     gap: 10px;
-    max-height: 370px;
-    flex: 0 1 auto;
+    flex: 0 0 auto;
     min-height: 0;
-    overflow-y: auto;
     padding-right: 10px;
+}
+
+.basketItems.has-scrollbar{
+    flex: 0 1 auto;
+    max-height: 370px;
+    overflow-y: auto;
     scrollbar-color: #FDEADC transparent;
     scrollbar-width: thin;
 }
 
-.basketItems::-webkit-scrollbar{
+.basketItems.has-scrollbar::-webkit-scrollbar{
     width: 6px;
 }
 
-.basketItems::-webkit-scrollbar-track{
+.basketItems.has-scrollbar::-webkit-scrollbar-track{
     background: transparent;
 }
 
-.basketItems::-webkit-scrollbar-thumb{
+.basketItems.has-scrollbar::-webkit-scrollbar-thumb{
     background-color: #FDEADC;
     border-radius: 10px;
 }
@@ -411,7 +416,6 @@ h5{
 .sumPrice {
     display: flex;
     flex-direction: column;
-    gap:20px;
     color: white;
     font-size: 20px;
 }
@@ -433,6 +437,13 @@ h5{
     display: flex;
     justify-content: space-between;
     padding-top: 10px;
+}
+
+.buyNowDiv{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+   padding-top: 10px;
 }
 
 .buyNow{
@@ -597,20 +608,44 @@ ul{
         height: 36px;
         border: 0;
         border-radius: 50%;
-        background: #FDEADC;
-        color: #363534;
+        background: transparent;
+        color: #FDEADC;
         font-size: 28px;
         line-height: 1;
         cursor: pointer;
     }
 
     .basketWithDish {
-        padding: 55px 20px 20px;
+        padding: 15px;
+        padding-top: 0px;
+       
+    }
+
+    .subTotal{
+        padding-bottom: 0px;
+        padding-top: 0px;
     }
 
     .emptyBasket {
         padding: 60px 20px 20px;
         gap: 32px;
+    }
+
+    .shipping{
+        padding-bottom: 0px;
+    }
+
+    .buyNowDiv{
+        padding-top: 0px;
+    }
+
+
+    .total{
+        padding-top: 0px;
+    }
+
+    .addedDish{
+        padding: 10px;
     }
 }
 
@@ -744,21 +779,50 @@ ul{
             height: 36px;
             border: 0;
             border-radius: 50%;
-            background: #FDEADC;
-            color: #363534;
+            background: transparent;
+            color: #FDEADC;
             font-size: 28px;
             line-height: 1;
             cursor: pointer;
-        }
-
-        .basketWithDish {
-            padding: 55px 20px 20px;
         }
 
         .emptyBasket {
             padding: 60px 20px 20px;
             gap: 32px;
         }
+
+        .basketWithDish {
+        padding: 15px;
+        padding-top: 0px;
+       
+    }
+
+    .subTotal{
+        padding-bottom: 0px;
+        padding-top: 0px;
+    }
+
+    .emptyBasket {
+        padding: 60px 20px 20px;
+        gap: 32px;
+    }
+
+    .shipping{
+        padding-bottom: 0px;
+    }
+
+    .buyNowDiv{
+        padding-top: 0px;
+    }
+
+
+    .total{
+        padding-top: 0px;
+    }
+
+    .addedDish{
+        padding: 10px;
+    }
     }
 
 

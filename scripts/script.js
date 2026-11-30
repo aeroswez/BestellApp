@@ -96,6 +96,7 @@ function renderItemsInBasket() {
     let basketItems = "";
     const emptyBasketRef = document.getElementById("emptyBasket");
     emptyBasketRef.style.display = basketItem.length === 0 ? "" : "none";
+    basketRef.style.display = basketItem.length == 0 ? "none" : "";
     
     updateMobileBasketCount();
     let basketSum = 0;
@@ -111,6 +112,8 @@ function renderItemsInBasket() {
     const formattedTotal = parseFloat(totalPrice.toFixed(2));
 
     basketRef.innerHTML = showBasketTemplate(basketItems, formattedSubtotal, deliveryFee, formattedTotal);
+    const basketItemsRef = basketRef.querySelector(".basketItems");
+    basketItemsRef.classList.toggle("has-scrollbar", basketItem.length > 3);
 
 }
 
@@ -168,7 +171,7 @@ function decreaseAmount(item) {
         itemAmounts.splice(menuItemIndex, 1);
         updateAddToBasketButton(item, 0);
         renderItemsInBasket();
-        basketRef.style.display = "none";
+        //basketRef.style.display = "none";
     }
 
 

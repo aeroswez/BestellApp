@@ -48,7 +48,9 @@ function showBasketTemplate(basketItems, formattedSubtotal, deliveryFee, formatt
                     <div class="total">
                         <p>Total</p><p>${formattedTotal}€</p>
                     </div>
+                    <div class="buyNowDiv">
                     <button class="buyNow" onclick="renderOrderConfirmation()">Buy Now (${formattedTotal}€)</button>
+                    </div>
                 </div>
             </div>`;
 }
