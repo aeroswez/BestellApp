@@ -1,4 +1,4 @@
-function showItemsInBasketTemplate(basketIndex){
+function showItemsInBasketTemplate(basketIndex) {
     const item = basketItem[basketIndex];
     return `<div class = "addedDish" id="${item}">
                             <div>
@@ -17,7 +17,7 @@ function showItemsInBasketTemplate(basketIndex){
                             </div>`
 }
 
-function showMenuTemplate(index, categoryKey, subIndex, price){
+function showMenuTemplate(index, categoryKey, subIndex, price) {
     return `<div class="subMenuWrapper">
                                     <div class= "subMenu">
                                     <div class="subMenuDesc">
@@ -33,7 +33,7 @@ function showMenuTemplate(index, categoryKey, subIndex, price){
 }
 
 function showBasketTemplate(basketItems, formattedSubtotal, deliveryFee, formattedTotal) {
-   
+
     return `<div class="basketHeading"><p>Your Basket</p></div>
             <div class="basketItems">${basketItems}</div>
             <div class="totalPrice">
@@ -55,7 +55,7 @@ function showBasketTemplate(basketItems, formattedSubtotal, deliveryFee, formatt
             </div>`;
 }
 
-function showDialogTemplate(){
+function showDialogTemplate() {
     return `<dialog id="showConfirmation" class= "confimrationDialog">
                             <button type="button" class="closeButton" aria-label="Close confirmation"
                                 onclick="closeDialog()"></button>

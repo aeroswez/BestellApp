@@ -38,7 +38,7 @@ function addToBasket(categoryIndex, itemIndex) {
     let emptyBasketRef = document.getElementById("emptyBasket");
     const basketRef = document.getElementById("basketWithDish");
     emptyBasketRef.style.display = "none";
-    basketRef.style.display= "";
+    basketRef.style.display = "";
 
     const categoryKey = dishNames[categoryIndex];
     const dish = myDishes[categoryIndex][categoryKey][itemIndex];
@@ -97,7 +97,7 @@ function renderItemsInBasket() {
     const emptyBasketRef = document.getElementById("emptyBasket");
     emptyBasketRef.style.display = basketItem.length === 0 ? "" : "none";
     basketRef.style.display = basketItem.length == 0 ? "none" : "";
-    
+
     updateMobileBasketCount();
     let basketSum = 0;
     const deliveryFee = 4.99;
@@ -151,7 +151,7 @@ function closeMobileBasket() {
 function decreaseAmount(item) {
     const basketRef = document.getElementById("basketWithDish");
     let menuItemIndex = basketItem.indexOf(item);
-     if (menuItemIndex === -1) return;
+    if (menuItemIndex === -1) return;
 
     let amountOfItem = itemAmounts[menuItemIndex];
     let price = basketItemPrice[menuItemIndex] / amountOfItem;
@@ -218,8 +218,8 @@ function renderOrderConfirmation() {
 
 }
 
-function closeDialog(){
-    const dialogRef= document.getElementById("showConfirmation");
+function closeDialog() {
+    const dialogRef = document.getElementById("showConfirmation");
     dialogRef.close();
 
 }
