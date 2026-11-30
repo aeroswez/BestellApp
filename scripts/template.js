@@ -16,3 +16,50 @@ function showItemsInBasketTemplate(basketIndex){
                             </div>
                             </div>`
 }
+
+function showMenuTemplate(index, categoryKey, subIndex, price){
+    return `<div class="subMenuWrapper">
+                                    <div class= "subMenu">
+                                    <div class="subMenuDesc">
+                                    <h4>${myDishes[index][categoryKey][subIndex].name}</h4>
+                                    <p>${myDishes[index][categoryKey][subIndex].description}</p>
+                                    </div>
+                                    <div class= "subMenuPrice">
+                                    <h4>${price}</h4>
+                                    <button class= "subMenuButton" id= "button_${index}_${subIndex}" onclick="addToBasket(${index},${subIndex})">
+                                    Add to basket</button>
+                                    </div>  
+                                </div>`
+}
+
+function showBasketTemplate(basketItems, formattedSubtotal, deliveryFee, formattedTotal) {
+   
+    return `<div class="basketHeading"><p>Your Basket</p></div>
+            <div class="basketItems">${basketItems}</div>
+            <div class="totalPrice">
+                <div class="sumPrice">
+                    <div class="subTotal">
+                        <p>Subtotal</p><p>${formattedSubtotal}€</p>
+                    </div>
+                    <div class="shipping">
+                        <p>Delivery fee</p><p>${deliveryFee}€</p>
+                    </div>
+                    <hr>
+                    <div class="total">
+                        <p>Total</p><p>${formattedTotal}€</p>
+                    </div>
+                    <button class="buyNow" onclick="renderOrderConfirmation()">Buy Now (${formattedTotal}€)</button>
+                </div>
+            </div>`;
+}
+
+function showDialogTemplate(){
+    return `<dialog id="showConfirmation" class= "confimrationDialog">
+                            <button type="button" class="closeButton" aria-label="Close confirmation"
+                                onclick="closeDialog()"></button>
+                            <section>
+                            <div><img src= "./assets/img/delivery.png"></div>
+                            <h5>Order confirmed!</h5>
+                            <p>Your food is on the way!</p></section></dialog>`;
+}
+
