@@ -4,222 +4,215 @@ const saladRef = document.getElementById("salad");
 let basketItem = [];
 let basketItemPrice = [];
 let itemAmounts = [];
-
-let dishNames = myDishes.map(obj => Object.keys(obj)[0]);
-
+let dishNames = myDishes.map((obj) => Object.keys(obj)[0]);
 
 function loadMenus() {
-    for (let index = 0; index < dishNames.length; index++) {
-        const categoryKey = dishNames[index];
-        for (let j = 0; j < myDishes[index][categoryKey].length; j++) {
-            let price = myDishes[index][categoryKey][j].price;
-            price = Number(price).toFixed(2);
-            let convertedPrice = price.replace(".", ",");
-            let convertedPriceWithEuro = convertedPrice + "€";
+  for (let index = 0; index < dishNames.length; index++) {
+    const categoryKey = dishNames[index];
+    for (let j = 0; j < myDishes[index][categoryKey].length; j++) {
+      let price = myDishes[index][categoryKey][j].price;
+      price = Number(price).toFixed(2);
+      let convertedPrice = price.replace(".", ",");
+      let convertedPriceWithEuro = convertedPrice + "€";
 
-            if (dishNames[index] == "burger&Sandwich") {
-                burgerRef.innerHTML += showMenuTemplate(index, categoryKey, j, convertedPriceWithEuro);
-            }
-
-            else if (dishNames[index] == "Pizza (30cm)") {
-                pizzaRef.innerHTML += showMenuTemplate(index, categoryKey, j, convertedPriceWithEuro);
-            }
-
-            else if (dishNames[index] == "Salad") {
-                saladRef.innerHTML += showMenuTemplate(index, categoryKey, j, convertedPriceWithEuro);
-            }
-        }
-
+      if (dishNames[index] == "burger&Sandwich") {
+        burgerRef.innerHTML += showMenuTemplate(
+          index,
+          categoryKey,
+          j,
+          convertedPriceWithEuro,
+        );
+      } else if (dishNames[index] == "Pizza (30cm)") {
+        pizzaRef.innerHTML += showMenuTemplate(
+          index,
+          categoryKey,
+          j,
+          convertedPriceWithEuro,
+        );
+      } else if (dishNames[index] == "Salad") {
+        saladRef.innerHTML += showMenuTemplate(
+          index,
+          categoryKey,
+          j,
+          convertedPriceWithEuro,
+        );
+      }
     }
+  }
 }
-
 
 function addToBasket(categoryIndex, itemIndex) {
-    let emptyBasketRef = document.getElementById("emptyBasket");
-    const basketRef = document.getElementById("basketWithDish");
-    emptyBasketRef.style.display = "none";
-    basketRef.style.display = "";
+  let emptyBasketRef = document.getElementById("emptyBasket");
+  const basketRef = document.getElementById("basketWithDish");
+  emptyBasketRef.style.display = "none";
+  basketRef.style.display = "";
 
-    const categoryKey = dishNames[categoryIndex];
-    const dish = myDishes[categoryIndex][categoryKey][itemIndex];
-    const item = dish.name;
-    const price = parseFloat(dish.price).toFixed(2);
-    let menuItemIndex = basketItem.indexOf(item);
+  const categoryKey = dishNames[categoryIndex];
+  const dish = myDishes[categoryIndex][categoryKey][itemIndex];
+  const item = dish.name;
+  const price = parseFloat(dish.price).toFixed(2);
+  let menuItemIndex = basketItem.indexOf(item);
 
-    if (menuItemIndex == -1) {
-        basketItem.push(item);
-        basketItemPrice.push(price);
-        itemAmounts.push(1);
-        menuItemIndex = basketItem.length - 1;
-    }
-
-    else {
-        itemAmounts[menuItemIndex]++;
-        let increasedPrice = parseFloat(itemAmounts[menuItemIndex] * price).toFixed(2);
-        basketItemPrice[menuItemIndex] = increasedPrice;
-    }
-
-    updateAddToBasketButton(item, itemAmounts[menuItemIndex]);
-    renderItemsInBasket();
+  ifElseAddtoBasket(menuItemIndex, item, price);
 }
 
+function ifElseAddtoBasket(menuItemIndex, item, price) {
+  if (menuItemIndex == -1) {
+    basketItem.push(item);
+    basketItemPrice.push(price);
+    itemAmounts.push(1);
+    menuItemIndex = basketItem.length - 1;
+  } else {
+    itemAmounts[menuItemIndex]++;
+    let increasedPrice = parseFloat(itemAmounts[menuItemIndex] * price).toFixed(
+      2,
+    );
+    basketItemPrice[menuItemIndex] = increasedPrice;
+  }
+  updateAddToBasketButton(item, itemAmounts[menuItemIndex]);
+  renderItemsInBasket();
+}
 
 function updateAddToBasketButton(item, amount) {
-    for (let categoryIndex = 0; categoryIndex < myDishes.length; categoryIndex++) {
-        const categoryKey = dishNames[categoryIndex];
-        const itemIndex = myDishes[categoryIndex][categoryKey].findIndex(dish => dish.name == item);
+  for (
+    let categoryIndex = 0;
+    categoryIndex < myDishes.length;
+    categoryIndex++
+  ) {
+    const categoryKey = dishNames[categoryIndex];
+    const itemIndex = myDishes[categoryIndex][categoryKey].findIndex(
+      (dish) => dish.name == item,
+    );
 
-        if (itemIndex !== -1) {
-            const buttonRef = document.getElementById(`button_${categoryIndex}_${itemIndex}`);
-            if (buttonRef) {
-                buttonRef.innerHTML = amount > 0
-                    ? `<span class="addedAmount"> Added ${amount}</span>`
-                    : "Add to basket";
-            }
-            return;
-        }
+    if (itemIndex !== -1) {
+      const buttonRef = document.getElementById(
+        `button_${categoryIndex}_${itemIndex}`,
+      );
+      if (buttonRef) {
+        buttonRef.innerHTML =
+          amount > 0
+            ? `<span class="addedAmount"> Added ${amount}</span>`
+            : "Add to basket";
+      }
+      return;
     }
+  }
 }
-
 
 function resetAddToBasketButtons() {
-    const buttons = document.querySelectorAll(".subMenuButton");
-
-    for (let i = 0; i < buttons.length; i++) {
-        buttons[i].textContent = "Add to basket";
-    }
+  const buttons = document.querySelectorAll(".subMenuButton");
+  for (let i = 0; i < buttons.length; i++) {
+    buttons[i].textContent = "Add to basket";
+  }
 }
-
 
 function renderItemsInBasket() {
-    const basketRef = document.getElementById("basketWithDish");
-    let basketItems = "";
-    const emptyBasketRef = document.getElementById("emptyBasket");
-    emptyBasketRef.style.display = basketItem.length === 0 ? "" : "none";
-    basketRef.style.display = basketItem.length == 0 ? "none" : "";
+  const basketRef = document.getElementById("basketWithDish");
+  let basketItems = "";
+  const emptyBasketRef = document.getElementById("emptyBasket");
+  emptyBasketRef.style.display = basketItem.length === 0 ? "" : "none";
+  basketRef.style.display = basketItem.length == 0 ? "none" : "";
 
-    updateMobileBasketCount();
-    let basketSum = 0;
-    const deliveryFee = 4.99;
+  updateMobileBasketCount();
+  let basketSum = 0;
+  const deliveryFee = 4.99;
+  for (let basketIndex = 0; basketIndex < basketItem.length; basketIndex++) {
+    basketSum += parseFloat(basketItemPrice[basketIndex]);
+    basketItems += showItemsInBasketTemplate(basketIndex);
+  }
 
-    for (let basketIndex = 0; basketIndex < basketItem.length; basketIndex++) {
-        basketSum += parseFloat(basketItemPrice[basketIndex]);
-        basketItems += showItemsInBasketTemplate(basketIndex);
-    }
-
-    let totalPrice = parseFloat(basketSum) + parseFloat(deliveryFee);
-    const formattedSubtotal = parseFloat(basketSum.toFixed(2));
-    const formattedTotal = parseFloat(totalPrice.toFixed(2));
-
-    basketRef.innerHTML = showBasketTemplate(basketItems, formattedSubtotal, deliveryFee, formattedTotal);
-    const basketItemsRef = basketRef.querySelector(".basketItems");
-    basketItemsRef.classList.toggle("has-scrollbar", basketItem.length > 3);
-
+  let totalPrice = parseFloat(basketSum) + parseFloat(deliveryFee);
+  const formattedSubtotal = parseFloat(basketSum.toFixed(2));
+  const formattedTotal = parseFloat(totalPrice.toFixed(2));
+  basketRef.innerHTML = showBasketTemplate(
+    basketItems,
+    formattedSubtotal,
+    deliveryFee,
+    formattedTotal,
+  );
+  const basketItemsRef = basketRef.querySelector(".basketItems");
+  basketItemsRef.classList.toggle("has-scrollbar", basketItem.length > 3);
 }
-
 
 function updateMobileBasketCount() {
-    const basketCountRef = document.getElementById("mobileBasketCount");
-    let totalItems = 0;
-
-    for (let i = 0; i < itemAmounts.length; i++) {
-        totalItems += itemAmounts[i];
-    }
-
-    basketCountRef.textContent = totalItems > 0 ? totalItems : "";
-    basketCountRef.style.display = totalItems > 0 ? "flex" : "none";
+  const basketCountRef = document.getElementById("mobileBasketCount");
+  let totalItems = 0;
+  for (let i = 0; i < itemAmounts.length; i++) {
+    totalItems += itemAmounts[i];
+  }
+  basketCountRef.textContent = totalItems > 0 ? totalItems : "";
+  basketCountRef.style.display = totalItems > 0 ? "flex" : "none";
 }
-
 
 function toggleMobileBasket() {
-    const basketRef = document.getElementById("myBasket");
-    const basketButtonRef = document.getElementById("mobileBasketButton");
-    const isOpen = basketRef.classList.toggle("is-open");
-    document.body.classList.toggle("basket-open", isOpen);
+  const basketRef = document.getElementById("myBasket");
+  basketRef.classList.toggle("isOpen");
 }
-
 
 function closeMobileBasket() {
-    const basketRef = document.getElementById("myBasket");
-    const basketButtonRef = document.getElementById("mobileBasketButton");
-
-    basketRef.classList.remove("is-open");
-    document.body.classList.remove("basket-open");
+  const basketRef = document.getElementById("myBasket");
+  basketRef.classList.remove("isOpen");
 }
 
-
 function decreaseAmount(item) {
-    const basketRef = document.getElementById("basketWithDish");
-    let menuItemIndex = basketItem.indexOf(item);
-    if (menuItemIndex === -1) return;
+  let menuItemIndex = basketItem.indexOf(item);
+  if (menuItemIndex === -1) return;
 
-    let amountOfItem = itemAmounts[menuItemIndex];
-    let price = basketItemPrice[menuItemIndex] / amountOfItem;
-    let decreasedAmount = amountOfItem - 1;
+  let amountOfItem = itemAmounts[menuItemIndex];
+  let price = basketItemPrice[menuItemIndex] / amountOfItem;
+  let decreasedAmount = amountOfItem - 1;
+  ifElseDecreaseAmount(menuItemIndex, item, price, decreasedAmount);
+}
 
-    if (decreasedAmount >= 1) {
-        let decreasedPrice = parseFloat(decreasedAmount * price).toFixed(2);
-        itemAmounts[menuItemIndex] = decreasedAmount;
-        basketItemPrice[menuItemIndex] = decreasedPrice;
-        updateAddToBasketButton(item, decreasedAmount);
-        renderItemsInBasket();
-    }
-
-    else if (decreasedAmount == 0) {
-        basketItem.splice(menuItemIndex, 1);
-        basketItemPrice.splice(menuItemIndex, 1);
-        itemAmounts.splice(menuItemIndex, 1);
-        updateAddToBasketButton(item, 0);
-        renderItemsInBasket();
-        //basketRef.style.display = "none";
-    }
-
-
+function ifElseDecreaseAmount(menuItemIndex, item, price, decreasedAmount) {
+  if (decreasedAmount >= 1) {
+    let decreasedPrice = parseFloat(decreasedAmount * price).toFixed(2);
+    itemAmounts[menuItemIndex] = decreasedAmount;
+    basketItemPrice[menuItemIndex] = decreasedPrice;
+    updateAddToBasketButton(item, decreasedAmount);
+    //renderItemsInBasket();
+  } else if (decreasedAmount == 0) {
+    basketItem.splice(menuItemIndex, 1);
+    basketItemPrice.splice(menuItemIndex, 1);
+    itemAmounts.splice(menuItemIndex, 1);
+    updateAddToBasketButton(item, 0);
+    //renderItemsInBasket();
+  }
 }
 
 function increaseAmount(item) {
-    let menuItemIndex = basketItem.indexOf(item);
-    let amountOfItem = itemAmounts[menuItemIndex];
-    let price = basketItemPrice[menuItemIndex] / amountOfItem;
-    let increasedAmount = amountOfItem + 1;
-    let increasedPrice = parseFloat(increasedAmount * price).toFixed(2);
-
-
-    if (increasedAmount >= 0) {
-        itemAmounts[menuItemIndex] = increasedAmount;
-        basketItemPrice[menuItemIndex] = increasedPrice;
-
-        updateAddToBasketButton(item, increasedAmount);
-        renderItemsInBasket();
-    }
-
+  let menuItemIndex = basketItem.indexOf(item);
+  let amountOfItem = itemAmounts[menuItemIndex];
+  let price = basketItemPrice[menuItemIndex] / amountOfItem;
+  let increasedAmount = amountOfItem + 1;
+  let increasedPrice = parseFloat(increasedAmount * price).toFixed(2);
+  if (increasedAmount >= 0) {
+    itemAmounts[menuItemIndex] = increasedAmount;
+    basketItemPrice[menuItemIndex] = increasedPrice;
+    updateAddToBasketButton(item, increasedAmount);
+    renderItemsInBasket();
+  }
 }
 
-
 function renderOrderConfirmation() {
-    const basketRef = document.getElementById("basketWithDish");
-    let dialogRef = document.getElementById("dialogContainer");
-    dialogRef.innerHTML = showDialogTemplate();
-
-    const dialogElement = document.getElementById("showConfirmation");
-    dialogElement.showModal();
-
-    setTimeout(() => {
-        if (dialogElement.open) dialogElement.close();
-    }, 3000);
-
-    basketItem = [];
-    basketItemPrice = [];
-    itemAmounts = [];
-    renderItemsInBasket();
-    basketRef.style.display = "none";
-    resetAddToBasketButtons();
-    closeMobileBasket();
-
+  const basketRef = document.getElementById("basketWithDish");
+  let dialogRef = document.getElementById("dialogContainer");
+  dialogRef.innerHTML = showDialogTemplate();
+  const dialogElement = document.getElementById("showConfirmation");
+  dialogElement.showModal();
+  setTimeout(() => {
+    if (dialogElement.open) dialogElement.close();
+  }, 3000);
+  basketItem = [];
+  basketItemPrice = [];
+  itemAmounts = [];
+  renderItemsInBasket();
+  basketRef.style.display = "none";
+  resetAddToBasketButtons();
+  closeMobileBasket();
 }
 
 function closeDialog() {
-    const dialogRef = document.getElementById("showConfirmation");
-    dialogRef.close();
-
+  const dialogRef = document.getElementById("showConfirmation");
+  dialogRef.close();
 }

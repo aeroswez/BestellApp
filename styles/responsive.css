@@ -1,338 +1,392 @@
 @media screen and (max-width: 900px) {
-    .menuHeading {
-        position: relative;
-        left: 0;
-        width: 100%;
-        justify-content: center;
-        gap: 0;
-        height: 90px;
-        padding: 0;
-    }
+  .menuHeading {
+    position: relative;
+    left: 0;
+    width: 100%;
+    justify-content: center;
+    gap: 0;
+    height: 90px;
+    padding: 0;
+  }
 
-    .menuHeading > img {
-        position: absolute;
-        top: -50px;
-        left: 50%;
-        width: 70px;
-        height: 70px;
-        padding: 0;
-        transform: translateX(-50%);
-    }
+  .menuHeading > img {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    width: 70px;
+    height: 70px;
+    padding: 0;
+    transform: translateX(-50%);
+  }
 
-    .menuHeading h3 {
-        font-size: 36px;
-        line-height: 1;
-        text-align: center;
-    }
+  .menuHeading h3 {
+    font-size: 36px;
+    line-height: 1;
+    text-align: center;
+  }
 
-    .fullCategoryTitle {
-        display: none;
-    }
+  .fullCategoryTitle {
+    display: none;
+  }
 
-    .compactCategoryTitle {
-        display: inline;
-    }
+  .compactCategoryTitle {
+    display: inline;
+  }
 }
-
 
 @media screen and (min-width: 700px) and (max-width: 900px) {
-    .menuAndBasket {
-        display: block;
-    }
+  .menuAndBasket {
+    display: block;
+  }
 
-    .menuHeading {
-        padding: 0 24px;
-    }
+  .menuHeading {
+    padding: 0 24px;
+  }
 
-    .menuHeading > img {
-        padding-left: 0;
-    }
+  .menuHeading > img {
+    padding-left: 0;
+  }
 
-    .dishes {
-        width: 100%;
-        padding: 0 24px;
-    }
+  .dishes {
+    width: 100%;
+    padding: 0 24px;
+  }
 
-    .subMenuWrapper {
-        width: 100%;
-    }
+  .subMenuWrapper {
+    width: 100%;
+  }
 
-    .footerClass {
-        display: none;
-    }
+  .footerClass {
+    display: none;
+  }
 
-    .footerMobile {
-        display: block;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        z-index: 40;
-        width: 100%;
-    }
+  .footerMobile {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    width: 100%;
+  }
 
-    .footerMobile_wrapper {
-        gap: 0;
-        justify-content: space-around;
-        align-items: center;
-        padding: 12px 16px;
-    }
+  .footerMobile_wrapper {
+    gap: 0;
+    justify-content: space-around;
+    align-items: center;
+    padding: 12px 16px;
+  }
 
-    body.basket-open {
-        overflow: hidden;
-    }
+  body.basket-open {
+    overflow: hidden;
+  }
 
-    aside {
-        display: none;
-    }
+  aside {
+    display: none;
+  }
 
-    #myBasket.is-open {
-        position: fixed;
-        z-index: 30;
-        left: 50%;
-        bottom: 90px;
-        display: flex;
-        width: calc(100% - 48px);
-        max-width: 435px;
-        height: min(75dvh, 650px);
-        transform: translateX(-50%);
-        overflow-y: auto;
-        border-radius: 20px 20px 0px 0px;
-    }
+  .isOpen {
+    position: fixed;
+    z-index: 30;
+    left: 50%;
+    bottom: 90px;
+    display: flex;
+    width: calc(100% - 48px);
+    max-width: 435px;
+    height: min(75dvh, 650px);
+    transform: translateX(-50%);
+    overflow-y: auto;
+    border-radius: 20px 20px 0px 0px;
+  }
 
-    .basketCloseButton {
-        position: absolute;
-        top: 12px;
-        right: 12px;
-        z-index: 1;
-        display: block;
-        width: 36px;
-        height: 36px;
-        border: 0;
-        border-radius: 50%;
-        background: transparent;
-        color: #FDEADC;
-        font-size: 28px;
-        line-height: 1;
-        cursor: pointer;
-    }
+  .basketCloseButton {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    display: block;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #fdeadc;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+  }
 
-    .basketWithDish {
-        padding: 15px;
-        padding-top: 0px;
-       
-    }
+  .basketWithDish {
+    padding: 15px;
+    padding-top: 0px;
+  }
 
-    .subTotal{
-        padding-bottom: 0px;
-        padding-top: 0px;
-    }
+  .subTotal {
+    padding-bottom: 0px;
+    padding-top: 0px;
+  }
 
-    .emptyBasket {
-        padding: 60px 20px 20px;
-        gap: 32px;
-    }
+  .emptyBasket {
+    padding: 60px 20px 20px;
+    gap: 32px;
+  }
 
-    .shipping{
-        padding-bottom: 0px;
-    }
+  .shipping {
+    padding-bottom: 0px;
+  }
 
-    .buyNowDiv{
-        padding-top: 0px;
-    }
+  .buyNowDiv {
+    padding-top: 0px;
+  }
 
+  .total {
+    padding-top: 0px;
+  }
 
-    .total{
-        padding-top: 0px;
-    }
-
-    .addedDish{
-        padding: 10px;
-    }
+  .addedDish {
+    padding: 10px;
+  }
 }
 
+@media screen and (min-width: 320px) and (max-width: 699px) {
+  body.basket-open {
+    overflow: hidden;
+  }
 
-@media screen and (min-width: 320px) and (max-width:699px) {
-    body.basket-open {
-        overflow: hidden;
-    }
+  .headerClass {
+    height: 79px;
+  }
 
-    .headerClass{
-        height: 79px;
-    }
+  .headerClass > button {
+    display: none;
+  }
 
-    .headerClass > button{
-        display: none;
-    }
+  .headerClass > img {
+    margin-top: 18px;
+    margin-left: 16px;
+  }
 
-    .headerClass > img{
-        margin-top: 18px;
-        margin-left: 16px;
-    }
+  .heroSection {
+    height: 346px;
+    border-radius: 16px;
+    margin: 10px;
+  }
 
-    .heroSection{
-       
-        height: 346px;
-        border-radius: 16px;
-        margin: 10px;
-   
-    }
+  .iconWrapper {
+    bottom: -65px;
+  }
 
-    .iconWrapper{
-        bottom: -65px;
-    }
+  .iconWrapper img {
+    height: 120px;
+    width: 120px;
+  }
 
-    .iconWrapper img{
-        height: 120px;
-        width: 120px;
+  .footerClass {
+    display: none;
+  }
 
-    }
+  .footerMobile {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    width: 100%;
+  }
 
-    .footerClass{
-        display: none;
-    }
+  .footerMobile_wrapper {
+    gap: 0;
+    justify-content: space-around;
+    align-items: center;
+    padding: 12px 16px;
+  }
 
-    .footerMobile{
-            display: block;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            z-index: 40;
-            width: 100%;
-    }
+  .menuAndBasket {
+    display: block;
+  }
 
-    .footerMobile_wrapper{
-            gap: 0;
-            justify-content: space-around;
-        align-items: center;
-            padding: 12px 16px;
-        }
+  .menuWithBasket {
+    margin: 16px 0 32px;
+  }
 
-        .menuAndBasket {
-            display: block;
-        }
+  .menuHeading {
+    gap: 12px;
+    padding: 0 16px;
+  }
 
-        .menuWithBasket {
-            margin: 16px 0 32px;
-        }
+  .menuHeading > img {
+    top: -45px;
+    width: 60px;
+    height: 60px;
+  }
 
-        .menuHeading {
-            gap: 12px;
-            padding: 0 16px;
-        }
+  .dishes {
+    width: 100%;
+    padding: 0 12px;
+  }
 
-        .menuHeading > img {
-        top: -45px;
-        width: 60px;
-        height: 60px;
-    
-        }
+  .subMenuWrapper {
+    width: 100%;
+    min-height: 141px;
+    height: auto;
+  }
 
-        .dishes {
-            width: 100%;
-            padding: 0 12px;
-        }
+  .subMenu {
+    gap: 12px;
+    flex-direction: column;
+  }
 
-        .subMenuWrapper {
-            width: 100%;
-            min-height: 141px;
-            height: auto;
-        }
+  .subMenuPrice {
+    flex-direction: row;
+  }
 
-        .subMenu {
-            gap: 12px;
-            flex-direction: column;
-        }
+  .subMenuDesc p {
+    width: auto;
+  }
 
-        .subMenuPrice{
-            flex-direction: row;
-        }
+  .myBasket {
+    display: none;
+  }
 
+  .rating {
+    width: auto;
+  }
 
-        .subMenuDesc p {
-            overflow-wrap: anywhere;
-        }
+  h5 {
+    line-height: 50px;
+  }
 
-        #myBasket {
-            display: none;
-        }
+  .confimrationDialog {
+    height: fit-content;
+  }
 
-        #myBasket.is-open {
-            position: fixed;
-            z-index: 30;
-            left: 50%;
-            bottom: 90px;
-            display: flex;
-            width: calc(100% - 24px);
-            max-width: 435px;
-            height: min(75dvh, 650px);
-            transform: translateX(-50%);
-            overflow-y: auto;
-            border-radius: 20px 20px 0px 0px;
-        }
+  .isOpen {
+    position: fixed;
+    z-index: 30;
+    left: 50%;
+    bottom: 90px;
+    display: flex;
+    width: calc(100% - 24px);
+    max-width: 435px;
+    height: min(75dvh, 650px);
+    transform: translateX(-50%);
+    overflow-y: auto;
+    border-radius: 20px 20px 0px 0px;
+  }
 
-        .basketCloseButton {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            z-index: 1;
-            display: block;
-            width: 36px;
-            height: 36px;
-            border: 0;
-            border-radius: 50%;
-            background: transparent;
-            color: #FDEADC;
-            font-size: 28px;
-            line-height: 1;
-            cursor: pointer;
-        }
+  .basketCloseButton {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    display: block;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #fdeadc;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+  }
 
-        .emptyBasket {
-            padding: 60px 20px 20px;
-            gap: 32px;
-        }
+  .emptyBasket {
+    padding: 60px 20px 20px;
+    gap: 32px;
+  }
 
-        .basketWithDish {
-        padding: 15px;
-        padding-top: 0px;
-       
-    }
+  .basketWithDish {
+    padding: 15px;
+    padding-top: 0px;
+  }
 
-    .subTotal{
-        padding-bottom: 0px;
-        padding-top: 0px;
-    }
+  .subTotal {
+    padding-bottom: 0px;
+    padding-top: 0px;
+  }
 
-    .emptyBasket {
-        padding: 60px 20px 20px;
-        gap: 32px;
-    }
+  .emptyBasket {
+    padding: 60px 20px 20px;
+    gap: 32px;
+  }
 
-    .shipping{
-        padding-bottom: 0px;
-    }
+  .shipping {
+    padding-bottom: 0px;
+  }
 
-    .buyNowDiv{
-        padding-top: 0px;
-    }
+  .buyNowDiv {
+    padding-top: 0px;
+  }
 
+  .total {
+    padding-top: 0px;
+  }
 
-    .total{
-        padding-top: 0px;
-    }
+  .addedDish {
+    padding: 10px;
+  }
+}
 
-    .addedDish{
-        padding: 10px;
-    }
-    }
+@media screen and (min-width: 900px) and (max-width: 1200px) {
+  .subMenuWrapper {
+    width: 100%;
+  }
+}
 
-    @media screen and (min-width: 900px) and (max-width: 1200px) {
-        .subMenuWrapper{
-            width: 100%;
+@media screen and (min-width: 1441px) {
+  body {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+  }
 
-        }
+  header,
+  footer {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+  }
 
-    }
+  header {
+    background-color: #e76c1f;
+  }
 
+  .headerClass {
+    width: 100%;
+  }
 
-    
+  main {
+    width: 100%;
+  }
+
+  .heroSection {
+    width: 100%;
+  }
+
+  .menuAndBasket {
+    width: 100%;
+    gap: 0;
+  }
+
+  .menuWrapper {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .menuHeading {
+    width: calc(100% + 435px);
+  }
+
+  .dishes {
+    max-width: calc(100% - 80px);
+  }
+
+  .subMenuWrapper {
+    width: 650px;
+    max-width: 100%;
+  }
+
+  .footerClass {
+    width: 100%;
+  }
+}

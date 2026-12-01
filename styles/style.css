@@ -1,505 +1,477 @@
-.headerClass{
-    background-color: #E76C1F;
-    height: 128px;
-    display: flex;
-    justify-content: space-between;
+.headerClass {
+  background-color: #e76c1f;
+  height: 128px;
+  display: flex;
+  justify-content: space-between;
 }
 
-.headerClass > img{
-    margin-top: 49px;
-    margin-left: 119px;
-    height: 38px;
-    width: 93px;
+.headerClass > img {
+  margin-top: 49px;
+  margin-left: 119px;
+  height: 38px;
+  width: 93px;
 }
 
-.headerClass > button{
-    background-color: transparent;
-    border: none;
-    color: white;
-    font-size: 60px;
-    padding: 12px 25px;
+.headerClass > button {
+  background-color: transparent;
+  border: none;
+  color: white;
+  font-size: 60px;
+  padding: 12px 25px;
 }
 
-.heroSection{
-    background-image: url(../assets/img/hero.png);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    height: 508px;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    position:relative
+.heroSection {
+  background-image: url(../assets/img/hero.png);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 508px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  position: relative;
 }
 
 .iconWrapper {
-    position: absolute;
-    left: 50%;
-    bottom: -94px;
-    transform: translateX(-50%);
+  position: absolute;
+  left: 50%;
+  bottom: -94px;
+  transform: translateX(-50%);
 }
 
-.iconWrapper img{
-    height: 200px;
-    width: 200px;
-    border-radius: 50%;
-    border: 13px solid #FDEADC;
-
+.iconWrapper img {
+  height: 200px;
+  width: 200px;
+  border-radius: 50%;
+  border: 13px solid #fdeadc;
 }
 
-main{
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    gap:60px;
+main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
 }
 
-h3{
-    font-size: 40px;
+h3 {
+  font-size: 40px;
 }
 
-h4{
-    font-size: 24px;
+h4 {
+  font-size: 24px;
 }
 
-.rating{
-
-    font-size: 20px;
-    background-color: #FACAAC;
-    height: 32px;
-    width: 110px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 4px 5px;
-    border-radius: 4px;
-
+.rating {
+  font-size: 20px;
+  background-color: #facaac;
+  height: 32px;
+  width: 110px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 5px;
+  border-radius: 4px;
 }
 
-.star{
-    padding-bottom: 5px;
+.star {
+  padding-bottom: 5px;
 }
 
-.burgerText{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap:26px;
+.burgerText {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
 }
 
 .belowHero {
-    margin-top: 100px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-
+  margin-top: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
 
-h6{
-    font-size: 15px;
+h6 {
+  font-size: 15px;
 }
 
-
-.red{
-    color:#E76C1F;
+.red {
+  color: #e76c1f;
 }
 
-.menuHeading{
-    color: white;
-    background-color: #E76C1F;
-    height: 60px;
-    display: flex;
-    gap: 20px;
-    left: 167px;
-    align-items: center;
-    width: calc(100% + 435px);
+.menuHeading {
+  color: white;
+  background-color: #e76c1f;
+  width: calc(100% + 445px);
+  height: 60px;
+  display: flex;
+  gap: 20px;
+  left: 167px;
+  align-items: center;
 }
 
-.compactCategoryTitle{
-    display: none;
+.compactCategoryTitle {
+  display: none;
 }
 
-.menuWrapper{
-    width: 100%;
-   
+.menuAndBasket {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.menuAndBasket{
-    display: flex;
-    justify-content: space-between;
+.menuHeading > img {
+  transform: translateY(-15px);
+  padding-left: 100px;
+  height: 91px;
 }
 
-.menuHeading > img{
-    transform: translateY(-15px);
-    padding-left: 100px;
-    height: 91px;
+.dishes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 80px;
 }
 
-.dishes{
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding-left: 80px;
+.subMenuWrapper {
+  display: flex;
+  gap: 15px;
+  width: 650px;
+  height: 141px;
+  background-color: #fdeadc;
+  border-radius: 12px;
 }
 
-
-.subMenuWrapper{
-    display: flex;
-    gap: 15px;
-    width: 650px;
-    height: 141px;
-    background-color: #FDEADC;
-    border-radius: 12px;
-    
-    
+.subMenu {
+  display: flex;
+  padding: 10px;
+  width: 100%;
+  justify-content: space-between;
 }
 
-.subMenu{
-    display: flex;
-    padding: 10px;
-    width: 100%;
-    justify-content: space-between;
-    
+.subMenuDesc {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-
-.subMenuDesc{
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+.subMenuDesc p {
+  width: 400px;
 }
 
-.subMenuDesc p{
-    width: 400px;
+.subMenuPrice {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-.subMenuPrice{
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    
+.subMenuButton {
+  border-radius: 20px;
+  background-color: white;
+  padding: 5px 8px;
+  border: none;
+  font-size: 16px;
 }
 
-.subMenuButton{
-    border-radius: 20px;
-    background-color: white;
-    padding: 5px 8px;
-    border: none;
+.addedAmount {
+  color: red;
 }
 
-.addedAmount{
-    color: red;
+.menuWithBasket {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  margin-top: 20px;
+  margin-bottom: 50px;
 }
 
-.menuWithBasket{
-    display: flex;
-    align-items: flex-start;
-    gap: 30px;
-    margin-top: 20px;
-    margin-bottom: 50px;
-    
+aside {
+  display: flex;
+  flex-direction: column;
+  width: 435px;
+  height: 845px;
+  background-color: #363534;
+  float: right;
+  position: sticky;
+  top: 16px;
+  overflow-y: auto;
+  border-radius: 20px 0px 0px 20px;
 }
 
-aside{
-    display: flex;
-    flex-direction: column;
-    width: 435px;
-    height:845px;
-    background-color: #363534;
-    float: right;
-    position:sticky;
-    top:16px;
-    overflow-y: auto;
-    border-radius: 20px 0px 0px 20px;
+.confimrationDialog {
+  background-color: #363534;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fdeadc;
+  opacity: 1;
+  border: none;
+  height: 270px;
+  width: 415px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 30px;
 }
 
-.confimrationDialog{
-    background-color: #363534;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: #FDEADC;
-    opacity: 1;
-    border: none;
-    height:270px;
-    width: 415px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 30px;
-
-}
-
-.confimrationDialog:not([open]){
-    display: none;
+.confimrationDialog:not([open]) {
+  display: none;
 }
 
 .confimrationDialog p {
-    font-size: 30px;
+  font-size: 30px;
 }
 
-.confimrationDialog div{
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.confimrationDialog div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-h5{
-    font-size: 42px;
-
+h5 {
+  font-size: 42px;
 }
 
-.closeButton{
-    background-image: url('../assets/img/close.png');
-    background-color: transparent;
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 32px;
-    height: 32px;
-    background-repeat: no-repeat;
-    border: none;
-    cursor: pointer;
+.closeButton {
+  background-image: url("../assets/img/close.png");
+  background-color: transparent;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  background-repeat: no-repeat;
+  border: none;
+  cursor: pointer;
 }
 
-.emptyBasket{
-    color: white;
-    display: flex;
-    flex-direction: column;
-    gap: 50px;
-    align-items: center;
-    height: 100%;
-    padding-top: 70px;
+.emptyBasket {
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  align-items: center;
+  height: 100%;
+  padding-top: 70px;
 }
 
-.emptyBasket > img{
-    width: 100px;
-    height: 100px;
+.emptyBasket > img {
+  width: 100px;
+  height: 100px;
 }
 
-.emptyBasket > p{
-    text-align: center;
-    font-size: 20px;
+.emptyBasket > p {
+  text-align: center;
+  font-size: 20px;
 }
 
-.emptyBasket p:first-child{
-    font-size: 32px;
+.emptyBasket p:first-child {
+  font-size: 32px;
 }
 
-.basketWithDish{
-    display: flex;
-    flex-direction: column;
-    gap:10px;
-    padding: 40px 31px 25px;
-    flex: 0 0 auto;
-    min-height: 0;
+.basketWithDish {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 40px 31px 25px;
+  flex: 0 0 auto;
+  min-height: 0;
 }
 
-.basketWithDish:empty{
-    display: none;
+.basketWithDish:empty {
+  display: none;
 }
 
-.basketItems{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    flex: 0 0 auto;
-    min-height: 0;
-    padding-right: 10px;
+.basketItems {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 0 0 auto;
+  min-height: 0;
+  padding-right: 10px;
 }
 
-.basketItems.has-scrollbar{
-    max-height: 370px;
-    overflow-y: auto;
-    scrollbar-color: #FDEADC transparent;
-    scrollbar-width: thin;
+.basketItems.has-scrollbar {
+  max-height: 370px;
+  overflow-y: auto;
+  scrollbar-color: #fdeadc transparent;
+  scrollbar-width: thin;
 }
 
-.basketItems.has-scrollbar::-webkit-scrollbar{
-    width: 6px;
+.basketItems.has-scrollbar::-webkit-scrollbar {
+  width: 6px;
 }
 
-.basketItems.has-scrollbar::-webkit-scrollbar-track{
-    background: transparent;
+.basketItems.has-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-.basketItems.has-scrollbar::-webkit-scrollbar-thumb{
-    background-color: #FDEADC;
-    border-radius: 10px;
+.basketItems.has-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #fdeadc;
+  border-radius: 10px;
 }
 
-
-
-.basketHeading > p{
-    text-align: center;
-    font-size: 32px;
-    color: white;
-
-
+.basketHeading > p {
+  text-align: center;
+  font-size: 32px;
+  color: white;
 }
 
-.totalPrice{
-    flex-shrink: 0;
+.totalPrice {
+  flex-shrink: 0;
 }
 
-
-.addedDish{
-    height: auto;
-    flex-shrink: 0;
-    background-color: #FDEADC;
-    border-radius: 20px;
-    padding:20px;
-    color: black;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 22px;
+.addedDish {
+  height: auto;
+  flex-shrink: 0;
+  background-color: #fdeadc;
+  border-radius: 20px;
+  padding: 20px;
+  color: black;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 22px;
 }
 
-.priceAmount{
-    display: flex;
-    justify-content: space-between;
+.priceAmount {
+  display: flex;
+  justify-content: space-between;
 }
 
-.amount{
-    display: flex;
+.amount {
+  display: flex;
 }
 
 .amount > button {
-    background-color: transparent;
-    border: none;
-    font-size: 22px;
-
+  background-color: transparent;
+  border: none;
+  font-size: 22px;
 }
 
-.amount > button img{
-    display: block;
-    width: 24px;
-    height: 24px;
+.amount > button img {
+  display: block;
+  width: 24px;
+  height: 24px;
 }
 
-.amount > p{
-    font-size: 22px;
+.amount > p {
+  font-size: 22px;
 }
 
 .sumPrice {
-    display: flex;
-    flex-direction: column;
-    color: white;
-    font-size: 20px;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  font-size: 20px;
 }
 
-.subTotal{
-    display: flex;
-    justify-content: space-between;
-    padding-bottom: 10px;
-    padding-top: 10px;
+.subTotal {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  padding-top: 10px;
 }
 
-.shipping{
-    display: flex;
-    justify-content: space-between;
-    padding-bottom: 10px;
+.shipping {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 10px;
 }
 
-.total{
-    display: flex;
-    justify-content: space-between;
-    padding-top: 10px;
+.total {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
 }
 
-.buyNowDiv{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-   padding-top: 10px;
+.buyNowDiv {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 10px;
 }
 
-.buyNow{
-
-    background-color: #E76C1F;
-    color: white;
-    border-radius: 60px;
-    padding: 13px 20px;
-    font-size: 25px;
-    border: none;
-   
-
+.buyNow {
+  background-color: #e76c1f;
+  color: white;
+  border-radius: 60px;
+  padding: 13px 20px;
+  font-size: 25px;
+  border: none;
 }
 
-.footerClass{
-    display: flex;
-    justify-content:center;
-    align-items: center;
-    gap: 72px;
-    background-color: #E76C1F;
-    height: 128px;
-    color: white;
-    font-size: 18px;
-    width: 100%;
-    
+.footerClass {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 72px;
+  background-color: #e76c1f;
+  height: 128px;
+  color: white;
+  font-size: 18px;
+  width: 100%;
 }
 
 .footerMobile {
-    display: none;
-    background-color: #363534;
+  display: none;
+  background-color: #363534;
 }
 
 .footerMobile > img {
-    width: 22px;
-    height: 24px;
+  width: 22px;
+  height: 24px;
 }
 
 .mobileBasketButton {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px;
-    background: transparent;
-    border: 0;
-    cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
 }
 
 .mobileBasketButton img {
-    width: 22px;
-    height: 24px;
+  width: 22px;
+  height: 24px;
 }
 
 .mobileBasketCount {
-    position: absolute;
-    top: 0;
-    right: 0;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 4px;
-    border-radius: 50%;
-    background-color: white;
-    color: #363534;
-    font-size: 12px;
-    font-weight: bold;
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 50%;
+  background-color: white;
+  color: #363534;
+  font-size: 12px;
+  font-weight: bold;
 }
 
 .basketCloseButton {
-    display: none;
+  display: none;
 }
 
-.footerMobile_wrapper{
-    display: flex;
-    height: 78px;
-      
+.footerMobile_wrapper {
+  display: flex;
+  height: 78px;
 }
 
 nav li {
-    position: relative;
-    list-style-type: none;
+  position: relative;
+  list-style-type: none;
 }
 
-ul{
-    padding-inline-start: 0px;
+ul {
+  padding-inline-start: 0px;
 }
